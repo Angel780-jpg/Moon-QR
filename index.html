@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moon QR Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.min.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="header">
+      <h1>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon icon-tabler icons-tabler-outline icon-tabler-moon-stars"
+        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path
+            d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"
+          />
+          <path
+            d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"
+          />
+          <path d="M19 11h2m-1 -1v2" />
+        </svg>
+        Moon QR
+      </h1>
+    </div>
+
+    <div class="main-layout">
+      <div class="desing">
+        <div class="writ">
+          <p>Enter URL</p>
+          <input
+            type="text"
+            class="shaded-input"
+            id="qrText"
+            placeholder="writte your text here"
+          />
+        </div>
+
+        <!--Color selector-->
+        <div class="colors">
+          <label>
+            Background color
+            <input type="color" id="colorBg" value="#e9ebee" />
+          </label>
+
+          <label>
+            Corner Color
+            <input type="color" id="colorCorners" value="#4267b2" />
+          </label>
+
+          <label>
+            Point colors
+            <input type="color" id="colorDots" value="#4267b2" />
+          </label>
+        </div>
+
+        <!--Color selector end-->
+
+        <!--img-->
+        <div class="img">
+          <label for="logoUpload">Upload your logo:<br /></label>
+          <input type="file" id="logoUpload" accept="image/*" />
+        </div>
+
+        <div>
+          <label for="logoSize"
+            >logo size: <span id="sizeValue">0.35</span><br
+          /></label>
+          <input
+            type="range"
+            id="logoSize"
+            min="0.2"
+            max="0.85"
+            step="0.01"
+            value="0.35"
+          />
+
+          <!-- preview -->
+          <img
+            id="logoPreview"
+            style="max-width: 120px; margin-top: 10px; display: none"
+            alt="Vista previa del logo"
+          />
+        </div>
+      </div>
+      <!--img end-->
+
+      <!-- container -->
+
+      <div class="container">
+        <div id="canvas"></div>
+
+        <div class="but">
+          <button id="generate" class="btn">Generate QR</button>
+        </div>
+
+        <div class="down">
+          <button id="action" class="btn">download</button>
+        </div>
+      </div>
+      <!-- container end-->
+    </div>
+  </body>
+</html>
